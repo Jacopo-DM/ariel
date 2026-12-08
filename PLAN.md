@@ -20,7 +20,7 @@ Work that no goal planned: known problems, small repairs and leftovers of finish
   - priority: 2
   - check: user. In the `body_density` notebook, read the counts per core face for one network shared by every body: no face is favoured or empty any more.
   - files: tests/functional/body_phenotypes/body_density.ipynb
-  - note: was a known problem. Directional bias in random bodies (2026-10-22, reported by a student with a top-down density picture of NDE bodies; reproduced in `tests/functional/body_density.ipynb`, 100 random bodies per genotype, seed 42). One `NeuralDevelopmentalEncoding` shared by every body, as an evolutionary run must keep it, with genes in U(0, 1): all 100 bodies have a module on the core's RIGHT face and none on its LEFT face; with genes in U(-8192, 8192), the A3 template's range, RIGHT 88, FRONT 54, LEFT 50, BACK 42. With the core's TOP and BOTTOM faces back (2026-10-23): U(0, 1) gives RIGHT 100, TOP 100, LEFT 0, BOTTOM 1; U(-8192, 8192) gives RIGHT 87 and BACK 34. A fresh network per body (the A3 template, the `nde` notebook) shows no bias (50 to 60 per face), but then the random weights, not the genes, make the body. Not fixed; the cause inside the network (input scale, default init, sigmoid outputs fed to HPD's argmax) is not yet found. The notebook's last cell pins the numbers and fails when a fix lands.
+  - note: was a known problem. Directional bias in random bodies (2026-10-22, reported by a student with a top-down density picture of NDE bodies; reproduced in `tests/functional/body_density.ipynb`, 100 random bodies per genotype, seed 42). One `NeuralDevelopmentalEncoding` shared by every body, as an evolutionary run must keep it, with genes in U(0, 1): all 100 bodies have a module on the core's RIGHT face and none on its LEFT face; with genes in U(-8192, 8192), the A3 template's range, RIGHT 88, FRONT 54, LEFT 50, BACK 42. With the core's TOP and BOTTOM faces back (2026-10-23): U(0, 1) gives RIGHT 100, TOP 100, LEFT 0, BOTTOM 1; U(-8192, 8192) gives RIGHT 87 and BACK 34. A fresh network per body (the A3 template, the `nde` notebook) shows no bias (50 to 60 per face), but then the random weights, not the genes, make the body. Not fixed; the cause inside the network (input scale, default init, sigmoid outputs fed to HPD's argmax) is not yet found. The notebook's last cell pins the numbers and fails when a fix lands; its comment "see PLAN.md Known problems" means this task.
 - G0T3 let the multithreaded example run with a small population
   - status: proposed
   - priority: 2
@@ -201,7 +201,7 @@ A walking gecko steers to a target that moves, through one input vector that eve
 
 A third `cpg_steering` run starts from gaits that can turn and gets them to the targets.
 
-- status: proposed
+- status: approved
 - check: user. Read the mean test distance per CPG and the paths of the third run in `cpg_steering`.
 
 - G1T1 plan and run cpg_steering a third time
@@ -226,7 +226,7 @@ All notebooks in `docs/source/` run, their content bugs from the audit of 2026-1
 
 Each docs notebook runs from top to bottom, and the bugs the audit found are gone.
 
-- status: proposed
+- status: approved
 - check: `test ! -e docs/source/genotype_docs/vector_docs.ipynb && uv run --no-sync python tools/run_notebooks.py $(git ls-files 'docs/source/*.ipynb')`
 
 - G2T1 fix robot_evolution
@@ -288,14 +288,14 @@ Each docs notebook runs from top to bottom, and the bugs the audit found are gon
 
 Every section of every docs notebook ends with `assert` lines, and no saved output holds a personal path.
 
-- status: proposed
+- status: approved
 - check: `uv run --locked pytest -q --no-cov tests/unit/test_notebook_sections.py -k docs && ! grep -rqE '/home/|/Users/|Users\\\\' docs/source --include='*.ipynb'`
 
 #### G2S3 the docs notebooks run at push
 
 The pre-push hook runs every docs notebook, a slow one with a smaller budget or the slow flag.
 
-- status: proposed
+- status: approved
 - check: user. Read the log of a push: each docs notebook has a line.
 
 ### G3 robot-pictures
@@ -311,7 +311,7 @@ The pre-push hook runs every docs notebook, a slow one with a smaller budget or 
 
 `plot_robot(robot)` draws all 17 prebuilt robots in the seven views.
 
-- status: proposed
+- status: approved
 - check: `uv run --locked pytest -q --no-cov tests/unit/test_visualisation/test_robot_plot.py`
 
 - G3T1 draw the six projections
@@ -338,7 +338,7 @@ The pre-push hook runs every docs notebook, a slow one with a smaller budget or 
 
 An evolution run saves the pictures of the robots it was asked for.
 
-- status: proposed
+- status: approved
 - check: `uv run --locked pytest -q --no-cov tests/unit/test_visualisation/test_save_pictures.py`
 
 - G3T3 write save_pictures
@@ -355,7 +355,7 @@ An evolution run saves the pictures of the robots it was asked for.
 
 A functional notebook and a page in the docs show the pictures.
 
-- status: proposed
+- status: approved
 - check: user. Open the notebook and the docs page: both show the pictures.
 
 - G3T4 write the visualisation notebook
@@ -479,17 +479,9 @@ MuJoCo parameters are measured from experiments on the real robot modules and wr
 
 ## Current state
 
-On 2026-12-08 `main` is clean and equal to `fork/main` at `04889fca`, with no other local branch on the Mac. The goals that are not in the tree are done (Old records). lynx-rework, stl-rendering and turning-still have no order yet.
+On 2026-12-08 the user approved this plan tree, converted from the old format, and kept every task. Their yes approved the subgoals of G1, G2 and G3, and the checks; the proposed goals and tasks are still proposed. The goals that are not in the tree are done (Old records). turning-still, lynx-rework and stl-rendering have no order yet.
 
-The conversion of this file to a plan tree comes first, and it is not finished. The user ran `/zz-0-02-project-plan` for every project on 2026-12-08, one chat per project, and this is ariel's, started by the session `local_8cb7e2cc-7c0a-4007-b95e-a98ff21ee862`. Steps 1 to 3 of "Converting an old PLAN.md" in `~/.claude/skills/zz-0-02-project-plan/SKILL.md` are done on the local branch `convert-plan-tree` (commit "Convert PLAN.md to the plan tree", not pushed). `main` still holds the old file. What is left:
-
-1. Step 4 is done: a subagent compared the old file with this one, and its findings are fixed. The notebook bugs of the 2026-10-22 audit that stand under Old records are fixed in the notebooks.
-2. Step 5: show the user the tree and stop until they approve it in words. They have not seen it yet.
-3. Step 6: set the subgoals of the approved goals to approved, drop what the user drops, and fix the live instructions that name an old section: CLAUDE.md ("an entry in PLAN.md Known problems", "Failing results are listed in PLAN.md"), DESIGN.md (the examples-revision non-goals, and "PLAN.md Tasks" in the CPG inputs entry) and `tests/functional/body_phenotypes/body_density.ipynb` ("see PLAN.md Known problems"). No scheduled task in `~/.claude/scheduled-tasks` names ariel. Then delete this note, merge, and go on with "Running it again": agree the goals and the task list with the user. Starting a task needs their go.
-
-Constraint from the session that started the chat: other chats are busy on the Mac, so start no timing run without asking.
-
-To list for the user in step 5, as guesses: G1T1 is approved, because the go-ahead of 2026-10-25 says only "plan it next session"; G4 speed-up is proposed, because the old file says both "in progress" and "kind and budget not approved yet"; the kinds of G6, G7 and G8; the priorities of every known problem; the goals had no numbers, so they start at G1, although old commits use G1 to G7 as task labels; the non-goals of approved specs got no task. The tasks that wait for something outside the tree are G0T17, G0T18 and G0T19. Tasks that look not worth doing, for the user to keep or drop: G0T11, G0T15, G0T16, G0T21, G0T23, G0T25, G0T26, G0T28 to G0T33, G3T7, G4T2 and G4T3. The open question on the module specs' physics bugs looks mostly overtaken by physical-checks and servo-dynamics (the double hinge mass, the degrees in the hinge, the joint's range and armature are fixed); the softer robot-to-robot contact and the geom axis were not checked.
+The priorities of the known problems and the kinds of G6 to G8 are guesses made in the conversion. The goals had no numbers before it, so G1 to G7 in older commits are task labels.
 
 How the sessions and clones share this repo, and what the branch `hardware` holds: DESIGN.md Gotchas.
 
@@ -528,7 +520,7 @@ Examples baseline (2026-10-22, goal examples-revision, `main` at `b5f6f14`; thro
 - speed-up (G4): is the goal approved, with what budget, and may pytest-xdist be added ("not yet" on 2026-10-20)?
 - Em dashes in `.claude/` (the 2026-10-22 audit, F3): 83 tracked files there contain em dashes, all of them the hand-written developer and user docs and the generated wiki; the rule "no em dashes in repo files" says replace them, but `.claude/wiki/` is regenerated by `/ingest` and the dev docs were written by others. Waiting for the user: replace them, exempt `.claude/`, or leave the audit listing it as minor.
 - module-variation (raised by the user 2026-10-21: "a mode in which the generated module's weight and dimensions are sampled from a distribution rather than always the mean"): proposed as its own goal after physical-checks, not yet confirmed. The workbook holds every weighing (100 red bricks, 24 servos in three cable lengths, 8 cores, the hinge plastics), so masses can be drawn per module from a normal with the measured mean and spread, cut off at the measured minimum and maximum (spread about 1.4% for a brick, 0.5 to 1% for hinge parts, 0.7% for a bare core); a hinge drawn part by part; sizes have no measured spread, so a tolerance would come from the user. Sketch: a frozen `Variation` record (`seed`, `size_tolerance` as a length, default zero) passed to `construct_mjspec_from_graph`, the drawn values recorded in `CoreModule.graph` so a saved robot rebuilds with the same masses. Next step: ask the user whether to add it as a draft goal.
-- Physics bugs in the robogen-lite module specs (found 2026-10-17 while reviewing `origin/physics-dev-self-contact-fix`, commit `4e6dd8d` on `ci-group/ariel`, by JohnGrigoriadis and AndrzejSzczepura; `SELF_CONTACT_PHYSICS_FIX.md` on that branch has the write-up). Their branch fixed, in broad terms: hinge wrapper bodies carried the stator and rotor mass a second time (every hinge weighed double); module `MjSpec`s were left in MuJoCo's default degrees while ARIEL works in radians, so angle-valued fields such as joint range were misread; the brick and core geom position read the wrong axis of the dimensions (correct only for a cube); the servo joint had no range, armature, damping or friction loss and the actuator had no force range; and robot-to-robot contact got a softer `solref` (14 ms) than floor contact, to stop flush-pose bodies (centipede, gecko) from being ejected during active gaits (0 explosions in 15600 trials, by their report). The user will design our own fix and does not want theirs merged. It changes simulation behaviour, so it needs its own goal, spec and approval via `/zz-project-plan`; nothing in `src/` was changed. I did not run their code.
+- Physics bugs in the robogen-lite module specs (found 2026-10-17 while reviewing `origin/physics-dev-self-contact-fix`, commit `4e6dd8d` on `ci-group/ariel`, by JohnGrigoriadis and AndrzejSzczepura; `SELF_CONTACT_PHYSICS_FIX.md` on that branch has the write-up). Their branch fixed, in broad terms: hinge wrapper bodies carried the stator and rotor mass a second time (every hinge weighed double); module `MjSpec`s were left in MuJoCo's default degrees while ARIEL works in radians, so angle-valued fields such as joint range were misread; the brick and core geom position read the wrong axis of the dimensions (correct only for a cube); the servo joint had no range, armature, damping or friction loss and the actuator had no force range; and robot-to-robot contact got a softer `solref` (14 ms) than floor contact, to stop flush-pose bodies (centipede, gecko) from being ejected during active gaits (0 explosions in 15600 trials, by their report). The user will design our own fix and does not want theirs merged. It changes simulation behaviour, so it needs its own goal, spec and approval via `/zz-project-plan`; nothing in `src/` was changed. I did not run their code. On 2026-12-08 this looked mostly overtaken by physical-checks and servo-dynamics (the double hinge mass, the degrees in the hinge, the joint's range and armature are fixed); the softer robot-to-robot contact and the geom axis were not checked.
 
 ## Old records
 

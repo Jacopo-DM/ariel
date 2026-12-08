@@ -49,4 +49,4 @@ repos:
         always_run: true
         stages: [pre-push]
       # pydoclint is left out on purpose: `uv run pydoclint src` still reports
-      # findings (see PLAN.md, Known problems).
+      # findings (PLAN.md, task G0T11).
