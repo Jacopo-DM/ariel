@@ -482,6 +482,16 @@ MuJoCo parameters are measured from experiments on the real robot modules and wr
 
 On 2026-12-08 `main` is clean and equal to `fork/main` at `04889fca`, with no other local branch on the Mac. The goals that are not in the tree are done (Old records). lynx-rework, stl-rendering and turning-still have no order yet.
 
+The conversion of this file to a plan tree comes first, and it is not finished. The user ran `/zz-0-02-project-plan` for every project on 2026-12-08, one chat per project, and this is ariel's, started by the session `local_8cb7e2cc-7c0a-4007-b95e-a98ff21ee862`. Steps 1 to 3 of "Converting an old PLAN.md" in `~/.claude/skills/zz-0-02-project-plan/SKILL.md` are done on the local branch `convert-plan-tree` (commit "Convert PLAN.md to the plan tree", not pushed). `main` still holds the old file. What is left:
+
+1. Step 4: a subagent was comparing the old file (`git show main:PLAN.md`) with this one when these notes were written. Its findings are not in yet. Fix and commit what it finds, or run the comparison again if they are lost.
+2. Step 5: show the user the tree and stop until they approve it in words. They have not seen it yet.
+3. Step 6: set the subgoals of the approved goals to approved, drop what the user drops, and fix the live instructions that name an old section: CLAUDE.md ("an entry in PLAN.md Known problems", "Failing results are listed in PLAN.md"), DESIGN.md (the examples-revision non-goals, and "PLAN.md Tasks" in the CPG inputs entry) and `tests/functional/body_phenotypes/body_density.ipynb` ("see PLAN.md Known problems"). No scheduled task in `~/.claude/scheduled-tasks` names ariel. Then delete this note, merge, and go on with "Running it again": agree the goals and the task list with the user. Starting a task needs their go.
+
+Constraint from the session that started the chat: other chats are busy on the Mac, so start no timing run without asking.
+
+To list for the user in step 5, as guesses: G1T1 is approved, because the go-ahead of 2026-10-25 says only "plan it next session"; G4 speed-up is proposed, because the old file says both "in progress" and "kind and budget not approved yet"; the kinds of G6, G7 and G8; the priorities of every known problem; the goals had no numbers, so they start at G1, although old commits use G1 to G7 as task labels; the non-goals of approved specs got no task. The tasks that wait for something outside the tree are G0T17, G0T18 and G0T19. Tasks that look not worth doing, for the user to keep or drop: G0T11, G0T15, G0T16, G0T21, G0T23, G0T25, G0T26, G0T28 to G0T33, G3T7, G4T2 and G4T3. The open question on the module specs' physics bugs looks mostly overtaken by physical-checks and servo-dynamics (the double hinge mass, the degrees in the hinge, the joint's range and armature are fixed); the softer robot-to-robot contact and the geom axis were not checked.
+
 How the sessions and clones share this repo, and what the branch `hardware` holds: DESIGN.md Gotchas.
 
 ## Baseline
