@@ -114,13 +114,13 @@ Work that no goal planned: known problems, small repairs and leftovers of finish
   - status: proposed, waits for a quiet Mac
   - priority: 3
   - check: `uv run --no-sync python tools/run_notebooks.py tests/functional/simulation/parallel_timing.ipynb`
-  - note: was left for the user by goal parallelism: no notebook has used the pool on the Mac yet, because the spawn pool has only run on the Linux machine; this is the first check there. The check exits 0 on Linux today, so run it on the Mac.
+  - note: was left for the user by goal parallelism: no notebook has used the pool on the Mac yet, because the spawn pool has only run on the Linux machine; this is the first check there. Run the check on the Mac: the pool has already run on Linux.
 - G0T20 write notebooks for the areas that have none
   - status: proposed
   - priority: 3
   - check: `! grep -E '^\| `(body_phenotypes/lynx_mjspec|ec/optimizers|visualisation/analysis)`' tests/functional/README.md | grep -q 'none yet'`
   - files: tests/functional/README.md
-  - note: was left open by goal functional-notebooks: `lynx_mjspec`, `ec/optimizers` and `visualisation/analysis` (`visualisation` is G3's); no notebook was approved for them.
+  - note: was left open by goal functional-notebooks: `lynx_mjspec`, `ec/optimizers` and `visualisation/analysis` (G3 covers only the `visualisation` row, so `analysis` needs its own notebook here); no notebook was approved for them.
 - G0T21 run the rendering examples in CI
   - status: proposed
   - priority: 3
@@ -209,7 +209,6 @@ A third `cpg_steering` run starts from gaits that can turn and gets them to the 
   - priority: 1
   - check: user. Read the third run's table and paths in `cpg_steering`.
   - files: tests/functional/simulation/cpg_steering.ipynb
-  - risk: medium
   - cost: about 1 h of work and 10 min of run on 16 workers
   - serves: the check of G1
   - note: was the next CPG step in Current state; the user's go-ahead of 2026-10-25: plan it next session, from HopfCPG seed 2 and PhaseCPG seed 2 of goal cpg-knobs, with a stronger servo penalty. The bearing is measured from each gait's own unsteered walking direction, which settles the known problem that the notebook measures it from the core's local x axis: x is not the front (measured directions in DESIGN.md Gotchas, cpg_steering's bearing). Steer only the gaits that can turn, route the bearing to the spine offset and the leg amplitudes only, score four or more target pairs per trial, and score the best candidate again on fresh pairs. The winners' parameters are in the git-ignored `__data__/cpg_knobs_videos/best.json` of the main checkout on the Linux machine; that file is not on the Mac.
@@ -484,7 +483,7 @@ On 2026-12-08 `main` is clean and equal to `fork/main` at `04889fca`, with no ot
 
 The conversion of this file to a plan tree comes first, and it is not finished. The user ran `/zz-0-02-project-plan` for every project on 2026-12-08, one chat per project, and this is ariel's, started by the session `local_8cb7e2cc-7c0a-4007-b95e-a98ff21ee862`. Steps 1 to 3 of "Converting an old PLAN.md" in `~/.claude/skills/zz-0-02-project-plan/SKILL.md` are done on the local branch `convert-plan-tree` (commit "Convert PLAN.md to the plan tree", not pushed). `main` still holds the old file. What is left:
 
-1. Step 4: a subagent was comparing the old file (`git show main:PLAN.md`) with this one when these notes were written. Its findings are not in yet. Fix and commit what it finds, or run the comparison again if they are lost.
+1. Step 4 is done: a subagent compared the old file with this one, and its findings are fixed. The notebook bugs of the 2026-10-22 audit that stand under Old records are fixed in the notebooks.
 2. Step 5: show the user the tree and stop until they approve it in words. They have not seen it yet.
 3. Step 6: set the subgoals of the approved goals to approved, drop what the user drops, and fix the live instructions that name an old section: CLAUDE.md ("an entry in PLAN.md Known problems", "Failing results are listed in PLAN.md"), DESIGN.md (the examples-revision non-goals, and "PLAN.md Tasks" in the CPG inputs entry) and `tests/functional/body_phenotypes/body_density.ipynb` ("see PLAN.md Known problems"). No scheduled task in `~/.claude/scheduled-tasks` names ariel. Then delete this note, merge, and go on with "Running it again": agree the goals and the task list with the user. Starting a task needs their go.
 
