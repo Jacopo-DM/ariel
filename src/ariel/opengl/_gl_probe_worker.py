@@ -49,7 +49,7 @@ def probe(backend: str) -> dict[str, object]:
                 renderer.update_scene(data)
                 renderer.render()
             elapsed = time.perf_counter() - start
-    except Exception as exc:  # ruff: ignore[blind-except] (any failure means "unusable")
+    except Exception as exc:  # ruff: ignore[catch-exception-or-base-exception] (any failure means "unusable")
         return {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
     return {"ok": True, "render_ms": 1000.0 * elapsed / _FRAMES}
 

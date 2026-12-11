@@ -50,7 +50,7 @@ class CompoundWorld(BaseWorld):
 
     _terrain_color = FLOOR_RGBA  # RGBA
 
-    def __init__(  # ruff: ignore[complex-structure, too-many-arguments]
+    def __init__(  # ruff: ignore[complex-structure, too-many-parameters]
         self,
         name: str | None = None,
         floor_size: Dimension | None = None,

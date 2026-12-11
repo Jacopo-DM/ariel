@@ -82,7 +82,7 @@ class NaCPG(CPG):
     xy: torch.Tensor
     xy_dot_old: torch.Tensor
 
-    def __init__(  # ruff: ignore[too-many-arguments]  # the shared CPG arguments plus the model's constants
+    def __init__(  # ruff: ignore[too-many-parameters]  # the shared CPG arguments plus the model's constants
         self,
         adjacency_dict: dict[int, list[int]],
         alpha: float = 30.0,

@@ -217,7 +217,7 @@ def _plain(value: object) -> Value | None:
     elif isinstance(value, np.ndarray):
         result = tuple(float(item) for item in value.ravel())
     elif hasattr(value, "value") and hasattr(value, "name"):
-        result = int(getattr(value, "value"))  # ruff: ignore[get-attr-with-constant]  # mujoco enums are untyped
+        result = int(getattr(value, "value"))  # ruff: ignore[getattr-with-constant]  # mujoco enums are untyped
     return result
 
 

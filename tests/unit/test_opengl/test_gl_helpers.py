@@ -9,7 +9,6 @@ import os
 import runpy
 import subprocess  # ruff: ignore[suspicious-subprocess-import]  # only builds fake results
 import sys
-import time
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, Self
 from unittest.mock import Mock
@@ -240,8 +239,11 @@ def keep_mujoco_gl(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_probe_reports_render_time(monkeypatch: pytest.MonkeyPatch) -> None:
     """A working backend reports ok and a render time."""
     monkeypatch.setitem(sys.modules, "mujoco", _fake_mujoco(_FakeRenderer))
+    # Patch the worker's own `time`, not the shared module's `perf_counter`.
     monkeypatch.setattr(
-        time, "perf_counter", iter([0.0, RENDER_MS / 200]).__next__
+        _gl_probe_worker,
+        "time",
+        SimpleNamespace(perf_counter=iter([0.0, RENDER_MS / 200]).__next__),
     )
     result = _gl_probe_worker.probe("egl")
     assert result["ok"] is True

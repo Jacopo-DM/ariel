@@ -50,7 +50,7 @@ class VectorDecoder(Blueprint):
         weight: Sequence[float] | None = None,
     ) -> list[T]: ...
 
-    def assign_symbols_from_range(  # ruff: ignore[no-self-use]  # keeps the interface shared with the sibling classes
+    def assign_symbols_from_range(  # ruff: ignore[unused-self]  # keeps the interface shared with the sibling classes
         self,
         vector: npt.NDArray[np.float64] | Sequence[float],
         symbols: Sequence[T] | Sequence[Sequence[T]],

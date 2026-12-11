@@ -83,7 +83,7 @@ class EA:
     >>> ea = EA(None, ops, restart=("__data__/run_1/database.db", 50))
     """
 
-    def __init__(  # ruff: ignore[too-many-arguments]
+    def __init__(  # ruff: ignore[too-many-parameters]
         self,
         population: Population | None = None,
         operations: Sequence[Operation] | None = None,

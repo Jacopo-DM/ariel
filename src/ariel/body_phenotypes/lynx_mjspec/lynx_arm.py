@@ -81,7 +81,7 @@ class LynxArm:
 
         self._build_robot()
 
-    def _rotate_axis_z(  # ruff: ignore[no-self-use]  # keeps the interface shared with the sibling classes
+    def _rotate_axis_z(  # ruff: ignore[unused-self]  # keeps the interface shared with the sibling classes
         self, axis: NDArray[np.float64], yaw: float
     ) -> NDArray[np.float64]:
         """Rotate a vector around Z axis.

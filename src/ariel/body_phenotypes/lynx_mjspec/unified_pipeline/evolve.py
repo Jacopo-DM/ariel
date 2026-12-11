@@ -105,7 +105,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def evaluate_candidate(  # ruff: ignore[too-many-arguments, too-many-locals, too-many-positional-arguments]
+def evaluate_candidate(  # ruff: ignore[too-many-parameters, too-many-locals, too-many-positional-parameters]
     genome: NDArray[np.float64],
     policy_spec: PolicySpec,
     target: NDArray[np.float64],
@@ -219,7 +219,7 @@ def evaluate_candidate(  # ruff: ignore[too-many-arguments, too-many-locals, too
             + (0.10 if not touched else 0.0)
             + boundary_penalty
         )
-    except Exception:  # ruff: ignore[blind-except]
+    except Exception:  # ruff: ignore[catch-exception-or-base-exception]
         return INVALID_FITNESS
 
 

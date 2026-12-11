@@ -73,7 +73,7 @@ class HopfCPG(CPG):
     offset: nn.Parameter
     xy: torch.Tensor
 
-    def __init__(  # ruff: ignore[too-many-arguments]  # the shared CPG arguments plus the model's constants
+    def __init__(  # ruff: ignore[too-many-parameters]  # the shared CPG arguments plus the model's constants
         self,
         adjacency_dict: dict[int, list[int]],
         gamma: float = 10.0,
@@ -179,7 +179,7 @@ class AdaptiveHopfCPG(HopfCPG):
     FAST_HANDLES: ClassVar[tuple[str, ...]] = ("teaching",)
     frequency: torch.Tensor
 
-    def __init__(  # ruff: ignore[too-many-arguments]  # one argument per constant of the paper's equations
+    def __init__(  # ruff: ignore[too-many-parameters]  # one argument per constant of the paper's equations
         self,
         adjacency_dict: dict[int, list[int]],
         epsilon: float = 1.0,

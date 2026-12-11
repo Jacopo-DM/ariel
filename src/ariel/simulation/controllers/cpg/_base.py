@@ -294,7 +294,7 @@ class CPG(nn.Module, ABC):
                 msg = f"A route goes to the unknown joint {route.joint}."
                 raise ValueError(msg)
 
-    def shared_group_sizes(self) -> dict[str, int]:  # ruff: ignore[no-self-use]  # subclasses with shared groups override it
+    def shared_group_sizes(self) -> dict[str, int]:  # ruff: ignore[unused-self]  # subclasses with shared groups override it
         """Return the size of every group that is not one value per joint.
 
         Returns
@@ -316,7 +316,7 @@ class CPG(nn.Module, ABC):
 
     # --- parameters ---------------------------------------------------------
 
-    def param_type_converter(  # ruff: ignore[no-self-use]  # part of the public interface of every CPG
+    def param_type_converter(  # ruff: ignore[unused-self]  # part of the public interface of every CPG
         self, params: ParamInput
     ) -> torch.Tensor:
         """Convert input parameters to a float32 tensor.

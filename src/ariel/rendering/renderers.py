@@ -41,7 +41,7 @@ def _step_to(model: mujoco.MjModel, data: mujoco.MjData, time: float) -> None:
     mujoco.mj_step(model, data, nstep=max(steps, 1))
 
 
-def single_frame_renderer(  # ruff: ignore[too-many-arguments]
+def single_frame_renderer(  # ruff: ignore[too-many-parameters]
     model: mujoco.MjModel,
     data: mujoco.MjData,
     steps: int = 1,

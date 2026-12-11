@@ -30,7 +30,7 @@ def _nde(n: int = 5) -> NeuralDevelopmentalEncoding:
     return NeuralDevelopmentalEncoding(number_of_modules=n)
 
 
-def _genotype(n: int = 5, seed: int = 0) -> list[NDArray[np.float32]]:  # ruff: ignore[unused-function-argument]
+def _genotype(n: int = 5, seed: int = 0) -> list[NDArray[np.float32]]:  # ruff: ignore[unused-function-parameter]
     """Three float32 chromosomes (type, connection, rotation), fixed length.
 
     Returns

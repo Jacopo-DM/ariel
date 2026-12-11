@@ -68,7 +68,7 @@ class SwingStanceCPG(CPG):
     offset: nn.Parameter
     xy: torch.Tensor
 
-    def __init__(  # ruff: ignore[too-many-arguments]  # one argument per constant of the paper's equations
+    def __init__(  # ruff: ignore[too-many-parameters]  # one argument per constant of the paper's equations
         self,
         adjacency_dict: dict[int, list[int]],
         alpha: float = 5.0,

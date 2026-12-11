@@ -211,7 +211,7 @@ class LearnableTegotaeCPG(TegotaeCPG):
     }
     INPUTS: ClassVar[dict[str, int]] = {"action": 2, "reaction": 1, "gain": 3}
 
-    def __init__(  # ruff: ignore[too-many-arguments]  # the shared CPG arguments plus the model's constants
+    def __init__(  # ruff: ignore[too-many-parameters]  # the shared CPG arguments plus the model's constants
         self,
         adjacency_dict: dict[int, list[int]],
         hidden: int = 4,

@@ -377,42 +377,42 @@ class MorphologicalMeasures(MorphologicalCounts):  # ruff: ignore[too-many-publi
     # ------------------------------------------------------------------
 
     @property
-    def B(self) -> float:  # ruff: ignore[invalid-function-name]
+    def B(self) -> float:  # ruff: ignore[non-lowercase-function-name]
         """Branching B = b / b_max."""
         return self.branching
 
     @property
-    def L(self) -> float:  # ruff: ignore[invalid-function-name]
+    def L(self) -> float:  # ruff: ignore[non-lowercase-function-name]
         """Limbs L = l / l_max."""
         return self.limbs
 
     @property
-    def E(self) -> float:  # ruff: ignore[invalid-function-name]
+    def E(self) -> float:  # ruff: ignore[non-lowercase-function-name]
         """Extensiveness (length of limbs) E = e / e_max."""
         return self.length_of_limbs
 
     @property
-    def C(self) -> float:  # ruff: ignore[invalid-function-name]
+    def C(self) -> float:  # ruff: ignore[non-lowercase-function-name]
         """Coverage C = module volume / bounding_box_volume."""
         return self.coverage
 
     @property
-    def J(self) -> float:  # ruff: ignore[invalid-function-name]
+    def J(self) -> float:  # ruff: ignore[non-lowercase-function-name]
         """Joints J = j / j_max."""
         return self.joints
 
     @property
-    def S(self) -> float:  # ruff: ignore[invalid-function-name]
+    def S(self) -> float:  # ruff: ignore[non-lowercase-function-name]
         """Symmetry S = max(xy, xz, yz symmetry)."""
         return self.symmetry
 
     @property
-    def D(self) -> float:  # ruff: ignore[invalid-function-name]
+    def D(self) -> float:  # ruff: ignore[non-lowercase-function-name]
         """Module diversity D = alternating BRICK/HINGE fraction."""
         return self.module_diversity
 
     @property
-    def P(self) -> float:  # ruff: ignore[invalid-function-name]
+    def P(self) -> float:  # ruff: ignore[non-lowercase-function-name]
         """Proportion P of the ground-plane (depth x width) footprint.
 
         Uses depth and width only, valid for both 2D and 3D robots.

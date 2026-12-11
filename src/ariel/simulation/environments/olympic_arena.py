@@ -66,7 +66,7 @@ class OlympicArena(BaseWorld):
 
     name = "olympic_arena"
 
-    def __init__(  # ruff: ignore[too-many-arguments, too-many-positional-arguments]
+    def __init__(  # ruff: ignore[too-many-parameters, too-many-positional-parameters]
         self,
         # Overall arena parameters
         arena_width: float = 2.0,

@@ -107,7 +107,7 @@ class Genome:
         cls,
         num_inputs: int,
         num_outputs: int,
-        next_node_id: int,  # ruff: ignore[unused-class-method-argument]
+        next_node_id: int,  # ruff: ignore[unused-class-method-parameter]
         next_innov_id: int,
     ) -> Self:
         """Create a new, randomly initialized Genome with a base topology.
@@ -426,7 +426,7 @@ class Genome:
                 "A cycle was detected in the genome's graph, "
                 "cannot create a feed-forward order."
             )
-            raise Exception(msg)  # ruff: ignore[raise-vanilla-class]
+            raise Exception(msg)  # ruff: ignore[raise-exception-or-base-exception]
 
         return sorted_order
 
@@ -500,7 +500,7 @@ class Genome:
 
             return [node_outputs[node_id] for node_id in output_node_ids]
 
-        except Exception:  # ruff: ignore[blind-except]
+        except Exception:  # ruff: ignore[catch-exception-or-base-exception]
             # --- STRATEGY B: RECURRENT RELAXATION (Fallback) ---
             # A cycle exists. We update all nodes iteratively for N steps.
 
@@ -581,7 +581,7 @@ class Genome:
     def from_dict(
         cls,
         data: Mapping[str, object],
-        fitness: float = 0.0,  # ruff: ignore[unused-class-method-argument]
+        fitness: float = 0.0,  # ruff: ignore[unused-class-method-parameter]
     ) -> Genome:
         """Reconstructs a Genome object from a dictionary.
 

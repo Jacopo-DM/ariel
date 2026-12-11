@@ -131,7 +131,7 @@ class _FakeWriter:
         del fourcc, fps, size
         self.path = str(path)
 
-    def isOpened(self) -> bool:  # ruff: ignore[invalid-function-name]  # mirrors cv2.VideoWriter
+    def isOpened(self) -> bool:  # ruff: ignore[non-lowercase-function-name]  # mirrors cv2.VideoWriter
         return self.path.endswith(self.openable)
 
 

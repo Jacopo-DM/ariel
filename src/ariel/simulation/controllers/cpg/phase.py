@@ -67,7 +67,7 @@ class PhaseCPG(CPG):
     r: torch.Tensor
     r_dot: torch.Tensor
 
-    def __init__(  # ruff: ignore[too-many-arguments]  # the shared CPG arguments plus the model's constants
+    def __init__(  # ruff: ignore[too-many-parameters]  # the shared CPG arguments plus the model's constants
         self,
         adjacency_dict: dict[int, list[int]],
         convergence: float = 20.0,

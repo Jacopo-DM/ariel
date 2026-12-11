@@ -273,7 +273,7 @@ def test_named_scripts_run_with_their_producers_only(
 def test_opengl_works_follows_the_probe_exit_code(
     monkeypatch: pytest.MonkeyPatch,
     code: int,
-    expected: bool,  # ruff: ignore[boolean-type-hint-positional-argument]  # pytest parameter
+    expected: bool,  # ruff: ignore[boolean-annotated-positional-parameter]  # pytest parameter
 ) -> None:
     script = _load()
 

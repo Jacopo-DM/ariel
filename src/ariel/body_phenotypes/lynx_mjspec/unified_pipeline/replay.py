@@ -118,7 +118,7 @@ def load_artifacts(
     return tubes, brain, policy, metadata
 
 
-def run_rollout(  # ruff: ignore[too-many-arguments, too-many-positional-arguments]
+def run_rollout(  # ruff: ignore[too-many-parameters, too-many-positional-parameters]
     model: mujoco.MjModel,
     data: mujoco.MjData,
     net: FastNumpyNetwork,

@@ -7,9 +7,9 @@ import inspect
 import json
 import runpy
 import sys
-import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from types import SimpleNamespace
 from typing import TYPE_CHECKING, Self
 
 import matplotlib as mpl
@@ -369,7 +369,10 @@ def test_replay_viewer_loop(
     monkeypatch.setattr(
         mujoco.viewer, "launch_passive", lambda _model, _data: viewer
     )
-    monkeypatch.setattr(time, "sleep", lambda _seconds: None)
+    # Patch the replay module's own `time`, not the shared `time.sleep`.
+    monkeypatch.setattr(
+        replay, "time", SimpleNamespace(sleep=lambda _seconds: None)
+    )
     monkeypatch.setattr(
         mujoco, "mjtVisFlag", _SiteFlag if has_site_flag else _NoSiteFlag
     )

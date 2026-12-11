@@ -46,7 +46,7 @@ dev = [
     "pre-commit>=4.7.0",
     "pydoclint>=0.11.1",
     "pyright>=1.1.414",
-    "ruff==0.17.*",
+    "ruff>=0.17.7,<0.18",
     "ty==0.0.90",
     "hypothesis>=6.170.5",
 ]
